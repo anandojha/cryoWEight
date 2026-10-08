@@ -71,3 +71,9 @@ templates/       <rel>.tmpl rendered from config
 systems/         <name>.xml and <name>/{overrides,data,init_MD}
 tests/           unit tests and one end to end run
 ```
+
+## Citation
+
+When using cryoWEight, please cite
+
+> Anupam Anand Ojha, Praveen Ranganath Prabhakar, Ioan Andricioaei, Sonya M. Hanson. cryoWEight: Conformational ensembles from cryo-EM particle images with weighted ensemble simulations (2026). https://doi.org/10.64898/2026.09.28.755042
