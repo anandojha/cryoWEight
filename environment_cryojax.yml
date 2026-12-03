@@ -1,0 +1,16 @@
+name: cryoweight-cryojax
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - mdtraj
+  - mrcfile
+  - pip
+  - pip:
+      - jax[cuda12]
+      - equinox
+      - cryojax
+      - cryospax

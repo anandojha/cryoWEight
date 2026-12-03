@@ -1,47 +1,71 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cryoweight"
-version = "0.1.0"
-description = "Iterative reweighting of WESTPA weighted ensemble MD against cryo-EM data"
+version = "0.2.0"
+description = "Iterative reweighting of WESTPA weighted ensemble MD against synthetic and experimental cryo-EM particle images"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Anupam Anand Ojha" }]
 requires-python = ">=3.10"
-authors = [{ name = "Anand Ojha" }]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
-# mdtraj, openmm, MDAnalysis and westpa are conda packages rather than wheels, so they are
-# installed from environment.yml and deliberately not declared here.
+# mdtraj, openmm, MDAnalysis, torch, and westpa are installed via conda/environment.yml.
 dependencies = [
-    "numpy",
-    "scipy",
-    "matplotlib",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
     "pandas",
     "tqdm",
     "scikit-learn",
+    "h5py",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+cryojax = [
+    "jax",
+    "equinox",
+    "cryojax",
+    "cryospax",
+    "mrcfile",
+]
+dev = [
+    "black>=24.0",
+    "pytest>=7.0",
+    "pytest-cov",
+    "pytest-sugar",
+    "coverage[toml]",
 ]
 
 [project.urls]
 Homepage = "https://github.com/anandojha/cryoWEight"
+Repository = "https://github.com/anandojha/cryoWEight"
+Issues = "https://github.com/anandojha/cryoWEight/issues"
 
 [project.scripts]
-# cryoWEight.py keeps its name and its "python cryoWEight.py" usage; the
-# console script is the same main() reached through the installed module.
-cryoweight = "cryoWEight:main"
+cryoweight = "cryoweight.cli.main:main"
+cryoweight-assemble = "cryoweight.config.assemble:main"
+cryoweight-new-system = "cryoweight.config.new_system:main"
+cryoweight-eval = "cryoweight.pipeline.evaluate:main"
 
-[tool.setuptools]
-packages = ["cryoweight"]
-py-modules = ["assemble", "cryoWEight", "new_system"]
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cryoweight*"]
 
-# Declared here rather than repeated on each coverage invocation in the workflow.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
 [tool.coverage.run]
-# source is deliberately not set: it would narrow measurement to the package and drop
-# cryoWEight.py and assemble.py, which are the driver and the run tree builder.
 include = ["cryoweight/*", "cryoWEight.py", "assemble.py", "new_system.py"]
 
 [tool.coverage.report]
@@ -49,3 +73,4 @@ show_missing = true
 
 [tool.black]
 line-length = 100
+target-version = ["py310", "py311"]

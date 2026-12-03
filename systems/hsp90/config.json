@@ -1,0 +1,104 @@
+{
+  "project": "hsp90",
+  "likelihood": "experimental_cryoem",
+  "inputs": {
+    "open_pdb": "data/open.pdb",
+    "closed_pdb_eval_only": "data/closed.pdb",
+    "half1_star": "data/particles_half1_guide.star",
+    "half1_project_dir": "data/particles_half1/",
+    "half2_star": "data/particles_half2_heldout.star",
+    "half2_project_dir": "data/particles_half2/",
+    "focus_mask": "",
+    "halfmap1_mrc": "data/halfmap1.mrc",
+    "halfmap2_mrc": "data/halfmap2.mrc"
+  },
+  "runtime": {
+    "cryojax_python": ""
+  },
+  "cv": {
+    "family": "hsp90_clamp_twist",
+    "ntd_res_min": 15,
+    "ntd_res_max": 225,
+    "md_res_min": 283,
+    "md_res_max": 617,
+    "ctd_res_min": 618,
+    "ctd_res_max": 698,
+    "alignment_selection": "name CA and resSeq 618 to 698",
+    "xlabel": "d_NTD (Angstrom)",
+    "ylabel": "phi_twist (deg)"
+  },
+  "md": {
+    "solvent_model": "implicit",
+    "forcefield": [
+      "amber14-all.xml",
+      "implicit/gbn2.xml"
+    ],
+    "nonbonded_cutoff_nm": 1.6,
+    "solute_dielectric": 1.0,
+    "solvent_dielectric": 78.5,
+    "temperature_K": 300.0,
+    "friction_per_ps": 1.0,
+    "timestep_ps": 0.002,
+    "integrator": "LangevinMiddleIntegrator",
+    "precision": "mixed",
+    "init_md_steps": 500000,
+    "init_md_report_interval": 500,
+    "seg_steps": 50000,
+    "seg_dcd_interval": 25000,
+    "seg_log_interval": 10000
+  },
+  "cryojax": {
+    "band": [
+      27.0,
+      10.0
+    ],
+    "likelihood_dof": 1145.0,
+    "atom_selection": "not element H",
+    "data_sign": "dark-on-light",
+    "marginalize_c2": true,
+    "loads_envelope": false,
+    "b_factors": true,
+    "atomic_b_factor": 0.0,
+    "centers_structures": false,
+    "n_images_in_parallel": 500,
+    "score_block_size": 25
+  },
+  "reweight": {
+    "cluster_bin_width_d_ntd": 0.5,
+    "cluster_bin_width_twist": 0.5,
+    "em_iterations": 5000,
+    "retain_prev_bstates": true,
+    "asymmetric_bstate_filter": true,
+    "asymmetric_filter_sigma": 1.0,
+    "bstate_mass_cutoff": 0.999,
+    "bstate_min_count": 8,
+    "bstate_max_count": 1000,
+    "bstate_minimize_max_iterations": 100,
+    "bstate_md_steps": 100,
+    "sigma_sign": "-",
+    "sigma_strategy": "permissive",
+    "mab_d_bounds": [
+      30.5,
+      59.5
+    ],
+    "mab_twist_bounds": [
+      25.5,
+      64.5
+    ]
+  },
+  "we": {
+    "max_total_iterations": 30,
+    "bin_target_counts": 4,
+    "segs_per_state": 2,
+    "mab_nbins": [
+      6,
+      6
+    ],
+    "base_boundary_0": "['-inf', 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 60.0, 'inf']",
+    "base_boundary_1": "['-inf', 25.0, 30.0, 34.0, 38.0, 42.0, 46.0, 50.0, 54.0, 58.0, 65.0, 'inf']"
+  },
+  "convergence": {
+    "kl_threshold": 0.05,
+    "max_iterations": 8
+  }
+}

@@ -1,19 +1,28 @@
-"""Iterative reweighting of weighted ensemble MD against cryo-EM data.
+"""cryoWEight: Iterative reweighting of weighted ensemble MD against cryo-EM data."""
 
-The modules here serve two masters. Installed, they are imported as cryoweight.reweight and
-import each other relatively. Staged, assemble copies the same files into a run directory
-where a compute node executes them as loose scripts with nothing installed, which is what
-WESTPA needs of a segment, and there the relative import falls back to the bare name.
-"""
+__version__ = "0.2.0"
+__author__ = "Anupam Anand Ojha"
+__license__ = "MIT"
 
 __all__ = [
+    "__version__",
+    "__author__",
+    "__license__",
     "build_system",
+    "cli",
+    "config",
+    "configio",
     "cryoER_core",
+    "cv",
     "cv_families",
     "get_distribution",
+    "likelihood",
     "likelihoods",
+    "md",
     "merge",
+    "pipeline",
     "plot_free_energy",
     "reweight",
     "sample_bstates",
+    "we",
 ]

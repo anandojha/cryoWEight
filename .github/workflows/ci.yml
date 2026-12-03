@@ -24,38 +24,25 @@ jobs:
       - name: Set up Miniconda
         uses: conda-incubator/setup-miniconda@v3
         with:
-          python-version: "3.10"
+          python-version: "3.11"
           channels: conda-forge
           activate-environment: cryoweight-ci
 
-      # environment.yml pins CUDA and pulls WESTPA, neither of which a CPU runner needs
-      # or the tests use, so the runner installs the subset the suites import.
-      - name: Install dependencies
+      - name: Install conda dependencies
         run: |
-          # pytorch-cpu is the conda-forge spelling; cpuonly lives in the pytorch
-          # channel, which this job does not enable.
           conda install -c conda-forge -y \
-            numpy scipy matplotlib pandas tqdm pyyaml \
+            numpy scipy matplotlib pandas tqdm pyyaml h5py \
             mdtraj mdanalysis openmm scikit-learn pytorch-cpu
-          # The toml extra is needed on Python 3.10 for coverage to read its
-          # settings out of pyproject.toml; 3.11 has tomllib in the stdlib.
-          pip install "coverage[toml]"
-          pip install -e .
 
-      - name: Show what was installed
-        run: conda list | grep -E 'torch|mdtraj|openmm|mdanalysis'
-
-      - name: Tests
-        run: coverage run tests/test_cryoweight.py
-
-      - name: Coverage report
+      - name: Install package and test tools
         run: |
-          coverage report
-          coverage xml
+          python -m pip install pytest pytest-cov "coverage[toml]"
+          python -m pip install -e .
 
-      # Uploading is best effort and must not turn a green run red. The repository is
-      # public, so the upload authenticates through the GitHub OIDC identity of this
-      # workflow and no upload token exists anywhere.
+      - name: Run unit test suite with coverage
+        run: |
+          python -m pytest tests/ -v --cov=cryoweight --cov-report=xml --cov-report=term
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
