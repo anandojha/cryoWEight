@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryoweight"
+version = "0.2.0"
+description = "Conformational ensembles from cryo-EM particle images with weighted ensemble simulations"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Anupam Anand Ojha" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# mdtraj, openmm, MDAnalysis, torch, westpa, and mrcfile are installed via environment.yml / install.sh.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "matplotlib>=3.7",
+    "pandas",
+    "tqdm",
+    "scikit-learn",
+    "h5py",
+    "pyyaml",
+    "mrcfile",
+    "jax",
+    "equinox",
+    "cryojax",
+    "cryospax",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.0",
+    "pytest>=7.0",
+    "pytest-cov",
+    "pytest-sugar",
+    "coverage[toml]",
+]
+
+[project.urls]
+Homepage = "https://github.com/anandojha/cryoWEight"
+Repository = "https://github.com/anandojha/cryoWEight"
+Issues = "https://github.com/anandojha/cryoWEight/issues"
+
+[project.scripts]
+cryoweight = "cryoweight.cli.main:main"
+cryoweight-assemble = "cryoweight.config.assemble:main"
+cryoweight-new-system = "cryoweight.config.new_system:main"
+cryoweight-eval = "cryoweight.pipeline.evaluate:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cryoweight*"]
+
+[tool.setuptools.package-data]
+cryoweight = [
+    "resources/*",
+    "resources/*/*",
+    "resources/*/*/*",
+    "resources/*/*/*/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["cryoweight"]
+omit = ["cryoweight/resources/*"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311"]

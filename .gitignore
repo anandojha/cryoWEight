@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.coverage
+coverage.xml
+*.egg-info/
+build/
+dist/
+*.bak
+.pytest_cache/
+
+# Generated runtime directories inside examples
+examples/*/run[0-9]*/
+examples/*/reweight_run*/
+examples/*/scripts/
+examples/*/eval_cache/
+examples/*/data/image_cutoff.dcd
+examples/*/data/image_sel*.dcd
+examples/*/data/*_open.dcd
+examples/*/data/*_unfolded.dcd
+examples/*/data/*_sel.dcd
+examples/*/slurm-*.out
+examples/*/*.out
+examples/*/*.err
+
+# Large experimental cryo-EM particle stacks downloaded separately (EMPIAR-11028)
+examples/hsp90_homodimer/data/particles_half1/
+examples/hsp90_homodimer/data/particles_half2/
+examples/hsp90_homodimer/data/*.star
+examples/hsp90_homodimer/data/*.mrc

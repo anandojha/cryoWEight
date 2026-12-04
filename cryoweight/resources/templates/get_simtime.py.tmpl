@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Collect per-round WESTPA simulation times across run directories."""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+INITIAL_SIM_TIME = {{initial_sim_time_us}}  # us
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Collect simulation times across run directories")
+    parser.add_argument(
+        "--iter",
+        choices=["completed", "running"],
+        required=True,
+        help="Compute times for all completed runs or exclude the active last run",
+    )
+    args = parser.parse_args()
+    cwd = os.getcwd()
+    run_dirs = [d for d in os.listdir(cwd) if os.path.isdir(d) and re.match(r"run\d+", d)]
+    if not run_dirs:
+        print("No run directories found (run1, run2, ...).")
+        return
+    run_dirs = sorted(run_dirs, key=lambda x: int(re.search(r"\d+", x).group()))
+    if args.iter == "running":
+        run_dirs = run_dirs[:-1]
+    sim_times = [INITIAL_SIM_TIME]
+    for run_dir in run_dirs:
+        print(f"Entering {run_dir}")
+        simtime_path = os.path.join(run_dir, "simtime.py")
+        if not os.path.isfile(simtime_path):
+            print(f"   Skipping {run_dir} (simtime.py not found)")
+            continue
+        try:
+            result = subprocess.run(
+                [sys.executable, "simtime.py"],
+                cwd=run_dir,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            print(result.stdout.strip())
+            match = re.search(r"=\s*([\d.]+)\s*µs", result.stdout)
+            if match:
+                sim_times.append(float(match.group(1)))
+                print(f"   Completed {run_dir}")
+            else:
+                print(f"   Warning could not parse simulation time in {run_dir}")
+        except subprocess.CalledProcessError as exc:
+            print(f"   Error in {run_dir}: {exc}")
+    print("\nSimulation times (µs):", sim_times)
+    total_time = sum(sim_times)
+    print(f"Total simulation time (µs): {total_time:.4f}")
+    processed_iterations = [int(re.search(r"\d+", d).group()) for d in run_dirs]
+    os.makedirs("plots", exist_ok=True)
+    with open("plots/data.txt", "w") as fh:
+        fh.write(f"Simulation times (µs): {sim_times}\n")
+        fh.write(f"Total simulation time (µs): {total_time:.4f}\n")
+        fh.write(f"Folder numbers: {processed_iterations}\n")
+
+
+if __name__ == "__main__":
+    main()

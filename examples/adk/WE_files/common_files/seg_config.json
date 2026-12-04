@@ -1,0 +1,28 @@
+{
+  "constraints": "HBonds",
+  "cv_family": "adk_angles",
+  "cv_reference_pdb": "bstate.pdb",
+  "dcd_report_interval": 1250,
+  "ff_main": "amber14-all.xml",
+  "ff_solvent": "amber14/tip3p.xml",
+  "friction_per_ps": 1,
+  "input_pdb": "bstate.pdb",
+  "log_report_interval": 5000,
+  "n_steps_per_segment": 2500,
+  "nonbonded_cutoff_nm": 1,
+  "out_dcd": "seg.dcd",
+  "out_log": "seg.log",
+  "out_state": "seg.xml",
+  "platform": "CUDA",
+  "resid_groups": {
+    "core_lid": "115 to 125",
+    "core_lid_angle": "179 to 185",
+    "core_nmp": "90 to 100",
+    "lid": "125 to 153",
+    "nmp": "35 to 55"
+  },
+  "restart_state": "parent.xml",
+  "solvent_model": "explicit",
+  "temperature_K": 300,
+  "timestep_ps": 0.002
+}

@@ -1,0 +1,30 @@
+name: cryoweight
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy>=1.26,<2.6
+  - scipy>=1.12
+  - matplotlib
+  - mdtraj
+  - tqdm
+  - pandas
+  - MDAnalysis
+  - openmm>=8.1
+  - scikit-learn
+  - pytorch
+  - pyyaml
+  - h5py
+  - westpa
+  - mrcfile
+  - pytest
+  - pytest-cov
+  - pytest-sugar
+  - pip
+  - pip:
+      # On Linux CUDA 12 hosts bash install.sh upgrades jax to jax[cuda12] automatically
+      - jax
+      - equinox
+      - cryojax
+      - cryospax
